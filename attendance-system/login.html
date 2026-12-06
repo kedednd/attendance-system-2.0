@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sign In — AttendFlow</title>
+
+  <!-- Phosphor Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+
+  <!-- Vendor JS -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-container">
+      <section class="auth-card">
+        <div class="auth-brand">
+          <div class="auth-brand__icon">
+            <i class="ph-bold ph-graduation-cap"></i>
+          </div>
+          <h1 class="auth-brand__title">AttendFlow</h1>
+          <p class="auth-brand__subtitle">Student Attendance Monitoring System</p>
+        </div>
+
+        <div class="role-switch" role="tablist" aria-label="Account Role">
+          <button type="button" class="role-switch__btn is-active" data-role="teacher">
+            <i class="ph-bold ph-chalkboard-teacher"></i>
+            <span>Teacher</span>
+          </button>
+          <button type="button" class="role-switch__btn" data-role="admin">
+            <i class="ph-bold ph-shield-check"></i>
+            <span>Admin</span>
+          </button>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">School Email</label>
+            <div class="input-wrapper">
+              <i class="ph ph-envelope-simple input-icon-left"></i>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-input form-input--with-left-icon"
+                placeholder="name@attendflow.edu"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span id="emailError" class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <i class="ph ph-lock-key input-icon-left"></i>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-input form-input--with-left-icon form-input--with-right-action"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="input-action-right"
+                aria-label="Toggle password visibility"
+              >
+                <i class="ph ph-eye"></i>
+              </button>
+            </div>
+            <span id="passwordError" class="form-error"></span>
+          </div>
+
+          <div class="auth-form__row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <span class="text-secondary" style="font-size: 0.78rem;">AY 2026–2027</span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block btn--shimmer">
+            <span>Sign In</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-box__label">
+            <i class="ph-fill ph-sparkle"></i>
+            <span>Quick Demo Credentials</span>
+          </div>
+          <div class="demo-box__actions">
+            <button type="button" id="demoTeacherBtn" class="demo-chip">
+              <i class="ph ph-chalkboard-teacher"></i>
+              <span>Fill Teacher</span>
+            </button>
+            <button type="button" id="demoAdminBtn" class="demo-chip">
+              <i class="ph ph-shield-check"></i>
+              <span>Fill Admin</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <p class="auth-footer">
+        Prototype Build &bull; LocalStorage Persistence &bull; Supabase-Ready
+      </p>
+    </div>
+  </main>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>

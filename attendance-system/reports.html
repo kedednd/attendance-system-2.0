@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reports &amp; Analytics — AttendFlow</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+
+  <style>
+    .print-header { display: none; }
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .report-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 640px) {
+      .report-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .report-kpi-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 0.9rem;
+    }
+    .report-kpi-box__val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .report-kpi-box__lbl {
+      font-size: 0.74rem;
+      color: var(--color-text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    @media print {
+      .sidebar, .topbar, .bottom-nav, .pill-tabs, .filter-bar, .export-bar, .no-print {
+        display: none !important;
+      }
+      body, .app-shell, .main-wrapper, .page-content {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-header {
+        display: block;
+        border-bottom: 2px solid #02223A;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .card {
+        border: 1px solid #D4E2E8 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <main id="pageContent" class="page-content">
+      <div id="printReportHeader" class="print-header"></div>
+
+      <div class="page-header-bar no-print" data-gsap-fade>
+        <div>
+          <h2 class="page-header-bar__title">Reports &amp; Analytics</h2>
+          <p class="page-header-bar__sub">Generate daily, monthly, student, section, and subject attendance reports</p>
+        </div>
+        <div class="export-bar">
+          <button type="button" id="exportPdfBtn" class="btn btn--primary btn--sm">
+            <i class="ph-bold ph-file-pdf"></i>
+            <span>Export PDF</span>
+          </button>
+          <button type="button" id="exportExcelBtn" class="btn btn--outline btn--sm">
+            <i class="ph-bold ph-file-xls"></i>
+            <span>Export Excel</span>
+          </button>
+          <button type="button" id="printReportBtn" class="btn btn--secondary btn--sm">
+            <i class="ph-bold ph-printer"></i>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky-Left Carousel Report Type Tabs -->
+      <div class="pill-tabs" role="tablist" data-gsap-fade>
+        <button type="button" class="pill-tab is-active" data-tab="daily">
+          <i class="ph ph-sun"></i>
+          <span>Daily Report</span>
+        </button>
+        <button type="button" class="pill-tab" data-tab="monthly">
+          <i class="ph ph-calendar"></i>
+          <span>Monthly Report</span>
+        </button>
+        <button type="button" class="pill-tab" data-tab="student">
+          <i class="ph ph-student"></i>
+          <span>By Student</span>
+        </button>
+        <button type="button" class="pill-tab" data-tab="section">
+          <i class="ph ph-users-three"></i>
+          <span>By Section</span>
+        </button>
+        <button type="button" class="pill-tab" data-tab="subject">
+          <i class="ph ph-book-open"></i>
+          <span>By Subject</span>
+        </button>
+      </div>
+
+      <!-- Labeled Report Filters -->
+      <section class="filter-bar" data-gsap-fade>
+        <div class="filter-bar__head">
+          <div class="filter-bar__icon"><i class="ph-bold ph-sliders-horizontal"></i></div>
+          <div>
+            <div class="filter-bar__title">Report Parameters</div>
+            <p class="filter-bar__desc">Choose a reference date, section, and subject to customize exported tables.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar__grid filter-bar__grid--3">
+          <div class="filter-field filter-field--full">
+            <label for="repDateInput" class="filter-field__label">Report Date / Month</label>
+            <input type="date" id="repDateInput" class="form-input" />
+          </div>
+
+          <div class="filter-field">
+            <label for="repSectionFilter" class="filter-field__label">Section</label>
+            <select id="repSectionFilter" class="form-select">
+              <option value="">All Sections</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="repSubjectFilter" class="filter-field__label">Subject</label>
+            <select id="repSubjectFilter" class="form-select">
+              <option value="">All Subjects</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="reportKpiStrip" class="report-kpis" data-gsap-fade></section>
+
+      <section class="card" data-gsap-fade>
+        <div class="card__header">
+          <div>
+            <h3 id="reportTableTitle" class="card__title">Report Summary</h3>
+            <p id="reportTableSub" class="card__subtitle"></p>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table" id="reportDataTable">
+            <thead id="reportTableHead"></thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/reports.js"></script>
+</body>
+</html>

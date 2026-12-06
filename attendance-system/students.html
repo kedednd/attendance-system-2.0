@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Student Management — AttendFlow</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <main id="pageContent" class="page-content">
+      <div class="page-header-bar" data-gsap-fade>
+        <div>
+          <h2 class="page-header-bar__title">Student Directory</h2>
+          <p id="studentCountMeta" class="page-header-bar__sub">Manage student registrations, sections, and attendance logs</p>
+        </div>
+        <button type="button" id="openAddStudentBtn" class="btn btn--primary btn--shimmer">
+          <i class="ph-bold ph-user-plus"></i>
+          <span>Register Student</span>
+        </button>
+      </div>
+
+      <!-- Labeled Search & Filter Panel -->
+      <section class="filter-bar" data-gsap-fade>
+        <div class="filter-bar__head">
+          <div class="filter-bar__icon"><i class="ph-bold ph-funnel"></i></div>
+          <div>
+            <div class="filter-bar__title">Search &amp; Filter Students</div>
+            <p class="filter-bar__desc">Find enrolled students by name, ID number, grade level, section, or account status.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar__grid filter-bar__grid--4">
+          <div class="filter-field filter-field--full">
+            <label for="studentSearchInput" class="filter-field__label">Student Name or ID</label>
+            <div class="input-wrapper">
+              <i class="ph ph-magnifying-glass input-icon-left"></i>
+              <input type="search" id="studentSearchInput" class="form-input form-input--with-left-icon" placeholder="Search name or student ID..." />
+            </div>
+          </div>
+
+          <div class="filter-field">
+            <label for="filterGradeSelect" class="filter-field__label">Grade Level</label>
+            <select id="filterGradeSelect" class="form-select">
+              <option value="">All Grade Levels</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filterSectionSelect" class="filter-field__label">Section</label>
+            <select id="filterSectionSelect" class="form-select">
+              <option value="">All Sections</option>
+            </select>
+          </div>
+
+          <div class="filter-field filter-field--full">
+            <label for="filterStatusSelect" class="filter-field__label">Enrollment Status</label>
+            <select id="filterStatusSelect" class="form-select">
+              <option value="active">Active Students</option>
+              <option value="archived">Archived Students</option>
+              <option value="all">All Statuses</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Cards Grid -->
+      <section id="studentsGrid" class="entity-grid" data-gsap-fade></section>
+    </main>
+  </div>
+
+  <!-- Register / Edit Student Modal -->
+  <div id="studentModalBackdrop" class="app-modal-backdrop" aria-hidden="true">
+    <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+      <div class="app-modal__header">
+        <h3 id="studentModalTitle" class="app-modal__title">Register Student</h3>
+        <button type="button" id="closeStudentModalBtn" class="btn btn--ghost btn-icon" aria-label="Close">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+
+      <form id="studentForm" style="display:contents;">
+        <div class="app-modal__body">
+          <input type="hidden" id="stuEditId" />
+
+          <div class="avatar-upload-row">
+            <img id="stuAvatarPreview" src="" alt="Preview" class="avatar avatar--lg" />
+            <div style="min-width:0; flex:1;">
+              <label for="stuAvatarInput" class="btn btn--outline btn--sm" style="cursor:pointer;">
+                <i class="ph ph-camera"></i>
+                <span>Upload Photo</span>
+              </label>
+              <input type="file" id="stuAvatarInput" accept="image/*" class="hidden" />
+              <p class="text-secondary" style="font-size:0.72rem; margin-top:0.35rem;">Optional. Auto-generates initials avatar if empty.</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stuIdNumber" class="form-label">Student ID</label>
+              <input type="text" id="stuIdNumber" class="form-input" placeholder="e.g. 2026-1115" required />
+            </div>
+            <div class="form-group">
+              <label for="stuGender" class="form-label">Gender</label>
+              <select id="stuGender" class="form-select" required>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="stuFullName" class="form-label">Full Name</label>
+            <input type="text" id="stuFullName" class="form-input" placeholder="e.g. Maria Clara Santos" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stuGradeLevel" class="form-label">Grade / Year Level</label>
+              <select id="stuGradeLevel" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label for="stuSection" class="form-label">Section</label>
+              <select id="stuSection" class="form-select" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="stuStatus" class="form-label">Student Status</label>
+            <select id="stuStatus" class="form-select">
+              <option value="active">Active</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="app-modal__footer">
+          <button type="button" id="cancelStudentModalBtn" class="btn btn--outline">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Attendance History Modal -->
+  <div id="historyModalBackdrop" class="app-modal-backdrop" aria-hidden="true">
+    <div class="app-modal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+      <div class="app-modal__header">
+        <h3 id="historyModalTitle" class="app-modal__title">Attendance History</h3>
+        <button type="button" id="closeHistoryModalBtn" class="btn btn--ghost btn-icon" aria-label="Close">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div id="historyModalBody" class="app-modal__body"></div>
+      <div class="app-modal__footer" style="grid-template-columns: 1fr;">
+        <button type="button" id="doneHistoryModalBtn" class="btn btn--primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/students.js"></script>
+</body>
+</html>

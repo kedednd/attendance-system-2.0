@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AttendFlow — Student Attendance Monitoring System</title>
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+</head>
+<body>
+  <div id="appLoaderOverlay" class="app-loader-overlay is-active">
+    <div id="appLoaderLottie" class="app-loader-lottie"></div>
+    <div id="appLoaderText" class="app-loader-text">Initializing AttendFlow...</div>
+  </div>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.AppAnim.showLoader('Initializing AttendFlow...');
+      setTimeout(() => {
+        if (window.Auth.isAuthenticated()) {
+          window.AppConfig.navigateTo('dashboard.html');
+        } else {
+          window.AppConfig.navigateTo('login.html');
+        }
+      }, 450);
+    });
+  </script>
+</body>
+</html>

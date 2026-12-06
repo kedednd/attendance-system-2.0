@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dashboard — AttendFlow</title>
+
+  <!-- Phosphor Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+
+  <!-- Vendor JS -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <main id="pageContent" class="page-content">
+      <!-- Hero Banner -->
+      <section id="dashboardHero" class="dashboard-hero" data-gsap-fade></section>
+
+      <!-- KPI Summary Cards -->
+      <section id="kpiGrid" aria-label="Attendance Statistics"></section>
+
+      <!-- Role-Specific Middle Section (Admin Shortcuts / Teacher Classes) -->
+      <div id="roleMiddleSection"></div>
+
+      <!-- Statistics & Recent Activities -->
+      <div class="dashboard-sections">
+        <section class="card" data-gsap-fade>
+          <div class="card__header">
+            <div>
+              <h3 class="card__title">Attendance Statistics</h3>
+              <p class="card__subtitle">Attendance rate breakdown by section</p>
+            </div>
+            <a href="./reports.html" class="btn btn--ghost btn--sm">
+              <span>Details</span>
+              <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+          <div id="attendanceStatsBody" class="card__body"></div>
+        </section>
+
+        <section class="card" data-gsap-fade>
+          <div class="card__header">
+            <div>
+              <h3 class="card__title">Recent Attendance Activities</h3>
+              <p class="card__subtitle">Latest completed class check-ins</p>
+            </div>
+            <a href="./records.html" class="btn btn--ghost btn--sm">
+              <span>View All</span>
+              <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+          <div id="recentActivitiesBody" class="card__body"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- App Scripts -->
+  <script src="./js/app.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/notifications.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>
